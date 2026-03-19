@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>GDDKiA SYSTEM</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #000;
+    color: #ffd800;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+.header {
+    text-align:center;
+    padding:20px;
+    font-size:28px;
+    animation: slideDown 0.7s ease;
+}
+
+@keyframes slideDown {
+    from {transform:translateY(-30px); opacity:0;}
+    to {transform:translateY(0); opacity:1;}
+}
+
+.tabs {
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:20px;
+}
+
+.tab {
+    padding:14px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    border:2px solid #ffd800;
+    box-shadow:0 0 10px #ffd800;
+    transition: all 0.25s ease;
+}
+
+.tab:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:0 0 25px #ffd800;
+}
+
+.tab:active {
+    transform: scale(0.95);
+}
+
+.tab.active {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow:0 0 10px #ffd800; }
+    50% { box-shadow:0 0 30px #ffd800; }
+    100% { box-shadow:0 0 10px #ffd800; }
+}
+
+.content {
+    display:none;
+    justify-content:center;
+    opacity:0;
+    transform:translateY(20px);
+}
+
+.content.active {
+    display:flex;
+    animation: fadeSlide 0.4s ease forwards;
+}
+
+@keyframes fadeSlide {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.box {
+    margin-top:40px;
+    width:700px;
+    padding:25px;
+    border-radius:20px;
+    border:2px solid #ffd800;
+    box-shadow:0 0 15px #ffd800;
+    animation: scaleIn 0.4s ease;
+}
+
+@keyframes scaleIn {
+    from {transform:scale(0.95); opacity:0;}
+    to {transform:scale(1); opacity:1;}
+}
+
+input, textarea, select {
+    width:100%;
+    margin-bottom:12px;
+    padding:10px;
+    background:#000;
+    color:#ffd800;
+    border:1px solid rgba(255,216,0,0.3);
+    border-radius:8px;
+    transition: all 0.2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline:none;
+    box-shadow:0 0 15px #ffd800;
+    transform: scale(1.02);
+}
+
+button {
+    width:100%;
+    padding:14px;
+    background:#ffd800;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.03);
+    box-shadow:0 0 20px #ffd800;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.toast {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#111;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #ffd800;
+    opacity:0;
+    transform:translateY(20px);
+    transition:0.3s;
+}
+.toast.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">GDDKiA SYSTEM</div>
+
+<div class="tabs">
+<div class="tab active" onclick="openTab('sluzby',event)">Służby</div>
+<div class="tab" onclick="openTab('raport',event)">Raport</div>
+<div class="tab" onclick="openTab('straty',event)">Straty</div>
+<div class="tab" onclick="openTab('wnioski',event)">Wnioski</div>
+</div>
+
+<!-- SŁUŻBY -->
+<div id="sluzby" class="content active">
+<div class="box">
+<h2>Służby</h2>
+
+<label>Imię i Nazwisko</label><input id="s1">
+<label>Nick DC</label><input id="s2">
+<label>Data</label><input type="date" id="s3">
+<label>Godzina</label><input id="s4">
+<label>Czynności</label><textarea id="s5"></textarea>
+<label>Podpis</label><input id="s6">
+
+<button onclick="sendSluzby()">WYŚLIJ</button>
+</div>
+</div>
+
+<!-- RAPORT -->
+<div id="raport" class="content">
+<div class="box">
+<h2>Raport</h2>
+
+<label>Z dnia</label><input type="date" id="r1">
+<label>Miejsce</label><input id="r2">
+<label>Raportujący</label><input id="r3">
+<label>Jednostka</label><input id="r4">
+<label>Cel</label><textarea id="r5"></textarea>
+<label>Opis</label><textarea id="r6"></textarea>
+<label>Data i godzina</label><input type="datetime-local" id="r7">
+<label>Zakres</label><textarea id="r8"></textarea>
+<label>Stan</label><textarea id="r9"></textarea>
+<label>Problemy</label><textarea id="r10"></textarea>
+<label>Naprawy</label><textarea id="r11"></textarea>
+<label>Uwagi</label><textarea id="r12"></textarea>
+<label>Stan drogi</label><select id="r13"><option>tak, zidentyfikowano problemy</option> <option>nie, stan satysfakcjonujący</option></select>
+<label>Zalecenia</label><textarea id="r14"></textarea>
+<label>Terminy</label><input id="r15">
+<label>Załączniki</label><input id="r16">
+<label>Podpis</label><input id="r17">
+<label>Data końcowa</label><input type="date" id="r18">
+
+<button onclick="sendRaport()">WYŚLIJ</button>
+</div>
+</div>
+
+<!-- STRATY -->
+<div id="straty" class="content">
+<div class="box">
+<h2>Straty</h2>
+
+<label>Imię</label><input id="st1">
+<label>Data</label><input type="datetime-local" id="st2">
+<label>Zespół</label><input id="st3">
+<label>Straty</label><input id="st4">
+<label>Rodzaj</label><input id="st5">
+<label>Okoliczności</label><textarea id="st6"></textarea>
+<label>Przebieg</label><textarea id="st7"></textarea>
+<label>Świadkowie</label><input id="st8">
+<label>Kwota</label><input id="st9">
+<label>Podpis</label><input id="st10">
+
+<button onclick="sendStraty()">WYŚLIJ</button>
+</div>
+</div>
+
+<!-- WNIOSKI -->
+<div id="wnioski" class="content">
+<div class="box">
+<h2>Wnioski</h2>
+
+<label>Nick</label><input id="w1">
+<label>Data</label><input type="date" id="w2">
+<label>Wniosek</label><input id="w3">
+<label>Powód</label><textarea id="w4"></textarea>
+<label>Podpis</label><input id="w5">
+
+<button onclick="sendWnioski()">WYŚLIJ</button>
+</div>
+</div>
+
+<div id="toast" class="toast">Wysłano ✅</div>
+
+<script>
+function openTab(tab,e){
+document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+document.getElementById(tab).classList.add('active');
+e.target.classList.add('active');
+}
+
+function showToast(){
+let t=document.getElementById("toast");
+t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),3000);
+}
+
+function validate(ids){
+for(let id of ids){
+if(!document.getElementById(id).value){
+alert("Wypełnij wszystkie pola!");
+return false;
+}}
+return true;
+}
+
+function buildFields(ids){
+return ids.map(id=>{
+let el=document.getElementById(id);
+return {
+name: el.previousElementSibling.innerText,
+value: el.value,
+inline: true
+};
+});
+}
+
+function send(webhook,title,ids){
+if(!validate(ids)) return;
+
+fetch(webhook,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+embeds:[{
+title:title,
+color:16776960,
+fields:buildFields(ids)
+}]
+})
+});
+
+ids.forEach(id=>document.getElementById(id).value="");
+showToast();
+}
+
+function sendSluzby(){
+send("https://discord.com/api/webhooks/1483835316099092490/fXuk_j1_4cjPCfkSYOr6mhthe8SwVqlDbs6vIWgm8hcgMJux6YnFfI4c46dZjVZXnYGR","Służba",["s1","s2","s3","s4","s5","s6"]);
+}
+function sendRaport(){
+send("https://discord.com/api/webhooks/1483835515760541817/UboLcwPMp1WVJXWPPm0DL1UsMd8QZAJUl61-Sy49di6FVY8XMcTruMhO2nU-T49KCOPD","Raport",
+["r1","r2","r3","r4","r5","r6","r7","r8","r9","r10","r11","r12","r13","r14","r15","r16","r17","r18"]);
+}
+function sendStraty(){
+send("https://discord.com/api/webhooks/1483835514183352585/hEX-yZ2QJ-lv_sGFcBoU4H-lLADzlMY8Pw54vHod5gzsC2hxrp28MzoAVlTikV1-_m_p","Straty",
+["st1","st2","st3","st4","st5","st6","st7","st8","st9","st10"]);
+}
+function sendWnioski(){
+send("https://discord.com/api/webhooks/1483835498731671670/xPPhz-CJXsRoQxPjQrDxJso3y_lcLsBaay29PU3iVOoco43zuZB2-6QvfIew3thCcNFM","Wnioski",
+["w1","w2","w3","w4","w5"]);
+}
+</script>
+
+</body>
+</html>
